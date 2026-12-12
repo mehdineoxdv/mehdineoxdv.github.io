@@ -2,7 +2,7 @@ const lines = [
   "I'm a young web developer. 💫",
   "I am a front-end developer. 🏝️",
   "I strive to create the best. 👑",
-  "Interest in game development. 🎮"
+  "Interest in game development. 🎮",
   "I'm learning. 📚"
 ];
 
