@@ -1,3 +1,5 @@
+**English** | [فارسی](README.fa.md)
+
 # MehdiNeox | Portfolio
 
 My personal portfolio website. I am a beginner front-end developer, and I built this site step by step while learning HTML, CSS and JavaScript.
