@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Weather | MehdiNeox</title>
+    <meta name="description" content="A weather app with forecast and air quality, built with HTML, CSS and vanilla JavaScript." />
+    <meta name="theme-color" content="#080B0A" />
+    <link rel="stylesheet" href="../../fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-weather="clear" data-daynight="day">
+    <!-- Splash screen. Later: replace the <i> with <img src="icon.png" alt="" /> -->
+    <div id="splash" aria-hidden="true">
+      <i class="fa-solid fa-cloud-sun"></i>
+      <p data-i18n="appName">Weather</p>
+    </div>
+
+    <!-- Animated weather background (JavaScript fills #particles) -->
+    <div id="scene" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="clouds"><span></span><span></span><span></span></div>
+      <div id="particles"></div>
+    </div>
+
+    <main class="app">
+      <form id="searchForm" class="search">
+        <input id="cityInput" type="text" data-i18n-ph="placeholder" placeholder="Search a city..." autocomplete="off" />
+        <button type="button" id="locBtn" aria-label="Use my location"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+        <button type="submit" data-i18n="search">Search</button>
+      </form>
+
+      <p id="message" class="message" aria-live="polite"></p>
+
+      <section id="current" class="current" hidden>
+        <h1 id="cityName"></h1>
+        <i id="weatherIcon" class="fa-solid fa-sun"></i>
+        <p id="temp" class="temp"></p>
+        <p id="desc" class="desc"></p>
+        <ul class="details">
+          <li><i class="fa-solid fa-temperature-half"></i><span id="feels"></span></li>
+          <li><i class="fa-solid fa-droplet"></i><span id="humidity"></span></li>
+          <li><i class="fa-solid fa-wind"></i><span id="wind"></span></li>
+        </ul>
+      </section>
+
+      <section id="air" class="card" hidden>
+        <h2><i class="fa-solid fa-smog"></i> <span data-i18n="air">Air quality</span></h2>
+        <div class="aqi-row">
+          <span id="aqiValue" class="aqi-badge"></span>
+          <span id="aqiLabel"></span>
+        </div>
+        <p class="aqi-detail">PM2.5 <b id="pm25"></b> · PM10 <b id="pm10"></b> µg/m³</p>
+      </section>
+
+      <section id="hourly" class="card" hidden>
+        <h2><i class="fa-solid fa-clock"></i> <span data-i18n="hours">Next hours</span></h2>
+        <ul id="hourlyList" class="hourly-list"></ul>
+      </section>
+
+      <section id="forecast" class="card" hidden>
+        <h2><i class="fa-solid fa-calendar-days"></i> <span data-i18n="days">Next days</span></h2>
+        <ul id="forecastList" class="forecast-list"></ul>
+      </section>
+
+      <p class="credits" data-i18n-html="credits"></p>
+      <a class="back" href="../../" data-i18n="back">← Back to portfolio</a>
+    </main>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
